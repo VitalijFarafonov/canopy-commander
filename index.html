@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canopy Commander: O2 Tycoon — Created by Alex, Class 6S</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="game-header">
+    <div class="header-left">
+      <h1>🌿 Canopy Commander</h1>
+      <span class="creator-badge">🎮 Created by Alex · Class 6S</span>
+      <div class="header-player">
+        <span id="player-name" title="Click to change name">Alex</span>
+        <span id="player-rank" class="rank-badge">Seedling Scout</span>
+      </div>
+    </div>
+    <div class="header-center">
+      <div id="o2-display">🍃 <span id="o2-credits">200</span> O2</div>
+      <div class="header-sub-row">
+        <span>Total: <span id="total-o2-value">0</span></span>
+        <span class="rate-text">+<span id="o2-per-sec">0</span>/sec</span>
+        <span class="rp-badge" title="Research Points — earn RP by answering quiz questions correctly. RP unlocks new tree species, tools, and staff!">🔬 <span id="rp-value">0</span> RP</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-controls">
+        <span id="season-display" class="season-badge">🌸 Spring</span>
+        <button id="sound-toggle" class="icon-btn" title="Toggle sound">🔊</button>
+      </div>
+      <button id="leaderboard-btn" class="header-btn">🏆 Leaderboard</button>
+    </div>
+  </header>
+
+  <main id="game-container">
+
+    <aside id="left-sidebar">
+      <div class="shop-section">
+        <h3 class="shop-title">🌱 Seed Shop</h3>
+        <div id="seed-shop" class="shop-buttons"></div>
+      </div>
+      <div class="shop-section collapsed" id="gear-section">
+        <h3 class="shop-title" data-collapsible>🔧 Gear Shop <span class="collapse-arrow">▸</span></h3>
+        <p class="collapsed-hint">Upgrade tools to plant &amp; water faster — click to open</p>
+        <div class="panel-body">
+          <h4 class="sub-title">Planting Tools</h4>
+          <div id="planting-shop" class="shop-buttons"></div>
+          <h4 class="sub-title">Watering Tools</h4>
+          <div id="watering-shop" class="shop-buttons"></div>
+          <h4 class="sub-title">Protection</h4>
+          <div id="fence-shop" class="shop-buttons"></div>
+        </div>
+      </div>
+      <div class="shop-section collapsed" id="hire-section">
+        <h3 class="shop-title" data-collapsible>👷 Hire Shop <span class="collapse-arrow">▸</span></h3>
+        <p class="collapsed-hint">Hire staff who auto-water &amp; protect trees — click to open</p>
+        <div class="panel-body">
+          <div id="hire-shop" class="shop-buttons"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section id="center-area">
+      <div id="tutorial-banner" class="tutorial-banner">
+        <div class="tutorial-arrow">👇</div>
+        <div class="tutorial-inner">
+          <span id="tutorial-step-num" class="tutorial-step-badge">Step 1 of 5</span>
+          <span id="tutorial-text" class="tutorial-msg"></span>
+        </div>
+        <button id="tutorial-skip" class="tutorial-skip">Skip</button>
+      </div>
+      <div id="ecosystem-display">
+        <span class="eco-label">🌍 Forest Health</span>
+        <div class="ecosystem-bar"><div id="ecosystem-bar-fill" class="ecosystem-bar-fill"></div></div>
+        <span id="ecosystem-label" class="eco-pct">0%</span>
+        <span class="eco-hint">How healthy is your forest?</span>
+      </div>
+      <div id="forest-grid"></div>
+      <div id="eco-ticker-row">
+        <div id="eco-ticker">
+          <span class="ticker-label">Did you know?</span>
+          <span id="eco-ticker-text" class="ticker-animate">🌍 Plant trees, answer quizzes, and reforest the land near Tervuren!</span>
+        </div>
+        <button id="journal-btn" class="journal-btn" title="Your collection of discovered forest facts!">📖 Journal <span id="journal-count">0/21</span></button>
+      </div>
+      <div id="land-section">
+        <button id="land-expand-btn" class="land-btn">🌍 Expand Land</button>
+        <span id="land-info" class="land-info"></span>
+        <button id="hint-btn">💡 Need help?</button>
+      </div>
+    </section>
+
+    <aside id="right-sidebar">
+      <div class="panel">
+        <h3 class="panel-title">🧰 Active Tool</h3>
+        <div class="panel-body">
+          <div id="active-tool-display">
+            <span id="active-tool-emoji">✋</span>
+            <span id="active-tool-name">Hand (click tree for info)</span>
+          </div>
+          <div class="tool-quick-select">
+            <button class="quick-btn active" data-tool="hand">✋ Info</button>
+            <button class="quick-btn" data-tool="water">💧 Water</button>
+            <button class="quick-btn" data-tool="remove">🪓 Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel collapsed" id="staff-panel">
+        <h3 class="panel-title" data-collapsible>👥 Staff <span class="collapse-arrow">▸</span></h3>
+        <p class="collapsed-hint">See your hired team — click to open</p>
+        <div class="panel-body">
+          <div class="staff-row"><span>🧑‍🌾 Volunteers:</span><span id="staff-volunteers">0</span></div>
+          <div class="staff-row"><span>🔬 Biologists:</span><span id="staff-biologists">0</span></div>
+          <div class="staff-row"><span>🛡️ Rangers:</span><span id="staff-rangers">0</span></div>
+          <div class="staff-row cost-row"><span>Cost:</span><span id="staff-cost">0 O2/min</span></div>
+        </div>
+      </div>
+
+      <div class="panel quiz-panel">
+        <span class="quiz-panel-label">🧠 Learn &amp; Earn</span>
+        <button id="quiz-btn" class="quiz-button"><span class="owl">🦉</span> O2 Quiz!</button>
+        <span class="quiz-subtitle">Answer questions about forests to earn RP &amp; unlock items!</span>
+        <button id="practice-quiz-btn" class="practice-btn">📖 Practice Quiz (no reward)</button>
+        <div id="quiz-streak" class="quiz-streak"></div>
+        <div id="quiz-cooldown-text"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">🎯 Your Mission</h3>
+        <div class="panel-body">
+          <div id="mission-list"></div>
+        </div>
+      </div>
+
+      <div class="panel collapsed" id="achievements-panel">
+        <h3 class="panel-title" data-collapsible>🏅 Achievements <span class="collapse-arrow">▸</span></h3>
+        <p class="collapsed-hint">Track your badges &amp; milestones — click to open</p>
+        <div class="panel-body">
+          <div id="achievements-list" class="ach-grid"></div>
+        </div>
+      </div>
+
+      <div class="panel collapsed" id="stats-panel">
+        <h3 class="panel-title" data-collapsible>📊 Stats <span class="collapse-arrow">▸</span></h3>
+        <p class="collapsed-hint">Forest stats, biodiversity &amp; carbon impact — click to open</p>
+        <div class="panel-body">
+          <div class="stat-row"><span>🌳 Mature:</span><span id="stat-trees">0</span></div>
+          <div class="stat-row"><span>🌱 Saplings:</span><span id="stat-saplings">0</span></div>
+          <div class="stat-row"><span>🪵 Dead:</span><span id="stat-dead">0</span></div>
+          <div class="stat-row"><span>🛡️ Fenced:</span><span id="stat-fenced">0</span></div>
+          <div class="stat-row"><span>💧 Watered:</span><span id="stat-watered">0</span></div>
+          <h4 class="sub-title edu-label" style="margin-top:8px">🌍 Biodiversity — Why it matters</h4>
+          <div class="stat-row"><span>Species planted:</span><span id="biodiversity-value">0/6</span></div>
+          <div class="stat-row"><span>Diversity bonus:</span><span id="biodiversity-bonus">—</span></div>
+          <div class="edu-hint">More species = a healthier, more resilient forest!</div>
+          <h4 class="sub-title edu-label" style="margin-top:8px">🫁 Your Carbon Impact</h4>
+          <div class="stat-row"><span id="stat-carbon">Keep planting!</span></div>
+          <div class="edu-hint">Trees absorb CO2 and help fight climate change.</div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Story Modal -->
+  <div id="story-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content story-content">
+      <div class="story-icon">🇧🇪🌲🌾</div>
+      <h2>Reforest the Tervuren Farmland</h2>
+      <p class="story-text">Next to the <b>Tervuren Forest</b> near Brussels lies empty farmland with a sad history. In the 1800s, King Leopold I <b>cut down the ancient trees</b> here and turned the land into fields. Centuries of forest — gone.</p>
+      <p class="story-text">Later, Leopold II began replanting parts of the forest, and in 1902 Professor Bommer created the famous <b>Tervuren Arboretum</b> — 120 hectares of trees from all over the world. But the farmland beside it was never restored.</p>
+      <p class="story-text">The Forest Council has chosen <b>YOU</b> as the new <b>Canopy Commander</b>. Your mission: <b>reforest this abandoned farmland</b> next to the Tervuren Forest, restore the ecosystem, and prove that nature can recover — with the right help.</p>
+      <p class="story-text">But seeds alone won't be enough. Study the science of forests through <b>quizzes</b> to earn <b>Research Points</b> and unlock powerful tools and rare species.</p>
+      <p class="story-highlight">🐿️ The animals are waiting for new habitat.<br>🌍 Belgium — and the planet — is counting on you, Commander.</p>
+      <div class="story-credit">🎮 This game was designed and created by <b>Alex</b> from <b>Class 6S</b><br>to help everyone learn about forests and deforestation.</div>
+      <button id="story-start-btn" class="action-btn story-btn">🌿 Begin Mission</button>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div id="quiz-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2>🦉 Forest Knowledge Quiz</h2>
+      <p class="quiz-intro-line">Test what you know about forests, trees, and our planet!</p>
+      <div class="quiz-meta">
+        <span id="quiz-category" class="category-badge"></span>
+        <span id="quiz-difficulty" class="difficulty-badge"></span>
+      </div>
+      <p id="quiz-question"></p>
+      <div id="quiz-options"></div>
+      <button id="quiz-lifeline" class="lifeline-btn">🎯 50:50 (-50 O2)</button>
+      <div id="quiz-result"></div>
+      <p id="quiz-explanation" class="quiz-explanation"></p>
+      <button id="quiz-close-btn" class="modal-close-btn">🌿 Got it — Keep Playing!</button>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2>🏆 Leaderboard</h2>
+      <div id="leaderboard-list"></div>
+      <button id="save-score-btn" class="action-btn">💾 Save Score</button>
+      <button id="leaderboard-close-btn" class="modal-close-btn">👍 Got it!</button>
+    </div>
+  </div>
+
+  <!-- Tree Info Modal -->
+  <div id="tree-info-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div id="tree-info-content"></div>
+      <button id="tree-info-close-btn" class="modal-close-btn">🌿 Back to Forest</button>
+    </div>
+  </div>
+
+  <!-- Forest Journal Modal -->
+  <div id="journal-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2>📖 Forest Journal</h2>
+      <p class="journal-sub">🌿 Your personal collection of forest knowledge! New facts appear as you play.</p>
+      <div id="journal-list"></div>
+      <button id="journal-close-btn" class="modal-close-btn">👍 Got it!</button>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content victory-content">
+      <h2>🎉 Mission Complete!</h2>
+      <h3 class="victory-sub">You've reforested the Tervuren farmland, Commander!</h3>
+      <div id="victory-stats"></div>
+      <div class="victory-buttons">
+        <button id="victory-continue" class="action-btn">🌿 Continue (Free Play)</button>
+        <button id="victory-newgame" class="modal-close-btn">🔄 New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notifications"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
